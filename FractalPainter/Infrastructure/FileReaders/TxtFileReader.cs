@@ -6,6 +6,6 @@ public class TxtFileReader : IFileReader
 {
     public string[] ReadLines(string path)
     {
-        throw new NotImplementedException();
+        return File.ReadAllLines(path);
     }
 }
