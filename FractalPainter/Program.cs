@@ -1,12 +1,9 @@
-﻿using FractalPainting.Application;
-using Microsoft.Extensions.DependencyInjection;
+﻿namespace FractalPainting;
 
-var services = new ServiceCollection();
-
-// services.AddSingleton<IApiAction, KochFractalAction>();
-// services.AddSingleton<IApiAction, >();
-//
-// var serviceProvider = services.BuildServiceProvider();
-// var app = serviceProvider.GetRequiredService<App();
-
-await new App().Run();
+public static class Program
+{
+    public static void Main(string[] args)
+    {
+        
+    }
+}

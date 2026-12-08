@@ -13,9 +13,4 @@
       <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
     </ItemGroup>
 
-    <ItemGroup>
-        <None Include="Application/static/index.html" Link="static/index.html" CopyToOutputDirectory="Always">
-        </None>
-    </ItemGroup>
-
 </Project>
