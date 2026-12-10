@@ -8,8 +8,7 @@ public class TextFileReaderTests
 {
     private readonly string _fixtureDirectoryPath = Path.Combine(
         AppContext.BaseDirectory,
-        "TestData",
-        "txt"
+        "TestData"
     );
 
     private const string TxtFileName = "lowercase_words.txt";
