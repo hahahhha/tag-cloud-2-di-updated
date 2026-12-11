@@ -1,6 +1,7 @@
 ﻿using System.Drawing;
+using FractalPainting.Abstractions;
 
-namespace FractalPainting;
+namespace FractalPainting.Domain.Layout;
 
 /// <summary>
 /// Располагает прямоугольники в виде облака вокруг заданного центра.

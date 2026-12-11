@@ -1,7 +1,8 @@
 ﻿using System.Drawing;
 using System.Drawing.Imaging;
+using FractalPainting.Domain.Geometry;
 
-namespace FractalPainting;
+namespace FractalPainting.Domain.Layout;
 
 public sealed class TagCloudRenderer(float penWidth, Color penColor, Color backgroundColor)
 {

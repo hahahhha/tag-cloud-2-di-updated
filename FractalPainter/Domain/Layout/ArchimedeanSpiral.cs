@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
-using FractalPainting;
+using FractalPainting.Abstractions;
 
-namespace FractalPainting;
+namespace FractalPainting.Domain.Layout;
 
 public class ArchimedeanSpiral : ICenterPointProvider
 {

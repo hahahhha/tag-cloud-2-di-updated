@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-namespace FractalPainting;
+namespace FractalPainting.Domain.Geometry;
 
 public static class RectangleExtensions
 {
