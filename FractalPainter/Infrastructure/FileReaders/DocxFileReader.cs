@@ -10,7 +10,7 @@ public class DocxFileReader : IFileReader
     {
         using var document = WordprocessingDocument.Open(path, false);
 
-        var body = document.MainDocumentPart?.Document.Body;
+        var body = document.MainDocumentPart?.Document?.Body;
 
         if (body is null)
             return [];
