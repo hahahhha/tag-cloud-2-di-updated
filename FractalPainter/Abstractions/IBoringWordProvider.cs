@@ -3,7 +3,7 @@
 /// <summary>
 /// Определяет, является ли слово "скучным" или нет
 /// </summary>
-public interface IStopWordProvider
+public interface IBoringWordProvider
 {
-    public bool IsStopWord(string word);
+    public bool IsBoringWord(string word);
 }

@@ -5,10 +5,14 @@ namespace FractalPainting.Infrastructure;
 /// <summary>
 /// Класс для предобработки - приводит слова к нижнему регистру и исключает "скучные" слова
 /// </summary>
-public class FileTextProcessor
+public class FileTextProcessor(IBoringWordProvider boringWordProvider)
 {
-    public string[] Process(string[] lines, IStopWordProvider stopWordProvider)
+    public string[] Process(string[] lines)
     {
-        throw new NotImplementedException();
+        return lines
+            .Where(word => !boringWordProvider.IsBoringWord(word))
+            .Select(word => word.ToLower())
+            .Distinct()
+            .ToArray();
     }
 }
