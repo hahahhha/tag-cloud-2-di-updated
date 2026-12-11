@@ -12,7 +12,6 @@ public class FileTextProcessor(IBoringWordProvider boringWordProvider)
         return lines
             .Where(word => !boringWordProvider.IsBoringWord(word))
             .Select(word => word.ToLower())
-            .Distinct()
             .ToArray();
     }
 }
