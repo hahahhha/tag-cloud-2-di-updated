@@ -8,7 +8,7 @@ public class DocFileReader : IFileReader
 {
     public string[] ReadLines(string path)
     {
-        var document = new Document();
+        using var document = new Document();
         document.LoadFromFile(path);
 
         return document
