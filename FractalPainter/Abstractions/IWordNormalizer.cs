@@ -1,7 +1,7 @@
 ﻿namespace FractalPainting.Abstractions;
 
 /// <summary>
-/// Приводит слово к начальной форме
+/// Осуществляет лемматизацию - приводит слово к начальной форме
 /// </summary>
 public interface IWordNormalizer
 {
