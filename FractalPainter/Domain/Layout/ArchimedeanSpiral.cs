@@ -3,6 +3,9 @@ using FractalPainting.Abstractions;
 
 namespace FractalPainting.Domain.Layout;
 
+/// <summary>
+/// Реализация архимедовой спирали - используется для определения центра следующего прямоугольника на спирали
+/// </summary>
 public class ArchimedeanSpiral : ICenterPointProvider
 {
     private const double DefaultAngleStepRadians = Math.PI / 2;

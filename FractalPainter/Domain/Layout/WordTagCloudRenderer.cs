@@ -5,6 +5,12 @@ using FractalPainting.Infrastructure;
 
 namespace FractalPainting.Domain.Layout;
 
+/// <summary>
+/// Рендерит в png изображение облака слов
+/// </summary>
+/// <param name="fileReader">Чтение файла</param>
+/// <param name="wordStatisticsProvider">Определение топа слов</param>
+/// <param name="fileTextProcessor">Обработка прочитанного файла</param>
 public class WordTagCloudRenderer(
     IFileReader fileReader,
     IWordStatisticsProvider wordStatisticsProvider,

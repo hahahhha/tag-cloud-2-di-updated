@@ -26,12 +26,22 @@ public class FileTextProcessor
         return result.ToArray();
     }
 
+    /// <summary>
+    /// Добавляет обработчик для строк FileTextProcessor
+    /// </summary>
+    /// <param name="transformer">Обработчик</param>
+    /// <returns></returns>
     public FileTextProcessor AddTransformer(IWordTransformer transformer)
     {
         transformers.Add(transformer);
         return this;
     }
 
+    /// <summary>
+    /// Добавляет фильтр для строк FileTextProcessor
+    /// </summary>
+    /// <param name="filter">Фильтр</param>
+    /// <returns></returns>
     public FileTextProcessor AddFilter(IWordFilter filter)
     {
         filters.Add(filter);

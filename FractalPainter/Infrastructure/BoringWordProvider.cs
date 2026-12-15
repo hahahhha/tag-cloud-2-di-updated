@@ -2,6 +2,7 @@
 
 namespace FractalPainting.Infrastructure;
 
+// Определяет, является ли слово скучным по фиксированному набору скучных слов
 public class BoringWordProvider : IBoringWordProvider
 {
     // Первая версия
