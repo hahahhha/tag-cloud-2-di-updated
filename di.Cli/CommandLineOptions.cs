@@ -25,12 +25,12 @@ public class CommandLineOptions
     [Option("background-color", Default = "White", HelpText = "Цвет фона")]
     public string BackgroundColor { get; set; } = null!;
 
-    [Option("min-size", Default = 10, HelpText = "Размер в пт самого редкого слова")]
+    [Option("min-size", Default = 20, HelpText = "Размер в пт самого редкого слова")]
     public int MinWordSizePt { get; set; }
 
     [Option("max-size", Default = 100, HelpText = "Размер в пт самого часто встречающегося слова")]
     public int MaxWordSizePt { get; set; }
     
-    [Option("spacing", Default = 10, HelpText = "Расстояние между словами в облаке")]
+    [Option("spacing", Default = 5, HelpText = "Расстояние между словами в облаке")]
     public int Spacing { get; set; }
 }
