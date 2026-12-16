@@ -4,8 +4,9 @@ using FractalPainting.Abstractions;
 using FractalPainting.Domain.Layout;
 using FractalPainting.Infrastructure;
 using FractalPainting.Infrastructure.FileReaders;
+using FractalPainting.Infrastructure.WordTransformers;
 
-namespace FractalPainting;
+namespace di.Cli;
 
 public class AppModule : Module
 {
@@ -34,15 +35,19 @@ public class AppModule : Module
         builder.RegisterType<DocxFileReader>()
             .SingleInstance();
 
-        builder.RegisterType<BoringWordProvider>()
-            .As<IBoringWordProvider>()
+        builder.RegisterType<FixedBoringWordProvider>()
+            .As<IWordFilter>()
             .SingleInstance();
+
+        builder.RegisterType<LowerCaseTransformer>()
+            .As<IWordTransformer>()
+            .SingleInstance();
+        
         builder.RegisterType<WordStatisticsProvider>()
             .As<IWordStatisticsProvider>()
             .SingleInstance();
 
-        builder.RegisterType<FileTextProcessor>()
-            .SingleInstance();
+        builder.RegisterType<FileTextProcessor>();
 
         builder.RegisterType<WordCloudRenderer>();
         builder.RegisterType<WordCloudDataProvider>();

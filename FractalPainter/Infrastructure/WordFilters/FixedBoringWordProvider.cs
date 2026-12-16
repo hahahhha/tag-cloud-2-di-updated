@@ -3,7 +3,7 @@
 namespace FractalPainting.Infrastructure;
 
 // Определяет, является ли слово скучным по фиксированному набору скучных слов
-public class BoringWordProvider : IBoringWordProvider
+public class FixedBoringWordProvider : IWordFilter
 {
     // Первая версия
     private static readonly HashSet<string> BoringWords =
@@ -36,8 +36,8 @@ public class BoringWordProvider : IBoringWordProvider
         "здесь", "уже", "еще", "ещё", "очень", "так"
     ];
     
-    public bool IsBoringWord(string word)
+    public bool IsAllowed(string word)
     {
-        return BoringWords.Contains(word.Trim().ToLower());
+        return !BoringWords.Contains(word.Trim().ToLower());
     }
 }
