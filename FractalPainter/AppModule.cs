@@ -1,4 +1,5 @@
-﻿using Autofac;
+﻿using System.Drawing;
+using Autofac;
 using FractalPainting.Abstractions;
 using FractalPainting.Domain.Layout;
 using FractalPainting.Infrastructure;
@@ -10,6 +11,13 @@ public class AppModule : Module
 {
     protected override void Load(ContainerBuilder builder)
     {
+        builder.RegisterType<ArchimedeanSpiral>()
+            .As<ICenterPointProvider>()
+            .WithParameter("center", new Point(800, 500));
+
+        builder.RegisterType<CircularCloudLayouter>()
+            .As<ICloudLayouter>();
+
         builder.RegisterType<TxtFileReader>()
             .As<IFileReader>()
             .SingleInstance();
@@ -24,10 +32,12 @@ public class AppModule : Module
         builder.RegisterType<WordStatisticsProvider>()
             .As<IWordStatisticsProvider>()
             .SingleInstance();
-        
+
         builder.RegisterType<FileTextProcessor>()
             .SingleInstance();
 
-        builder.RegisterType<WordTagCloudRenderer>();
+        builder.RegisterType<WordCloudRenderer>();
+        builder.RegisterType<WordCloudDataProvider>();
+        builder.RegisterType<WordCloudGenerator>();
     }
 }

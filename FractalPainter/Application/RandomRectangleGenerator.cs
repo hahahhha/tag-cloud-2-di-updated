@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-namespace FractalPainting;
+namespace FractalPainting.Application;
 
 public static class RandomRectangleGenerator
 {

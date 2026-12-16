@@ -6,7 +6,7 @@ namespace FractalPainting.Domain.Layout;
 /// <summary>
 /// Располагает прямоугольники в виде облака вокруг заданного центра.
 /// </summary>
-public class CircularCloudLayouter
+public class CircularCloudLayouter : ICloudLayouter
 {
     private readonly List<Rectangle> rectangles = [];
     private readonly ICenterPointProvider provider;
