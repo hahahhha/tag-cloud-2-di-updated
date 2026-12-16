@@ -11,9 +11,17 @@ public class AppModule : Module
 {
     protected override void Load(ContainerBuilder builder)
     {
-        builder.RegisterType<ArchimedeanSpiral>()
-            .As<ICenterPointProvider>()
-            .WithParameter("center", new Point(800, 500));
+        builder.Register((context, parameters) =>
+            {
+                var center = parameters.TypedAs<Point>();
+
+                var provider = context.Resolve<ICenterPointProvider>(
+                    TypedParameter.From(center));
+
+                return new CircularCloudLayouter(provider);
+            })
+            .As<ICloudLayouter>()
+            .InstancePerDependency();
 
         builder.RegisterType<CircularCloudLayouter>()
             .As<ICloudLayouter>();
