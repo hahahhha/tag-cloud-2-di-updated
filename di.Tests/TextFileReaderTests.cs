@@ -39,6 +39,50 @@ public class TextFileReaderTests
         AssertReaderReadsLinesCorrectly(docReader, DocFileName, expected);
     }
     
+    [Test]
+    public void TxtFileReader_PreservesOriginalCase()
+    {
+        AssertReaderReadsLinesCorrectly(new TxtFileReader(), "random_case_words.txt",
+            ["ABcd", "EFGF", "asdqqwe", "ABCcdeFGE"]);
+    }
+
+    [Test]
+    public void DocFileReader_SkipsBlankParagraphsAndPreservesDuplicates()
+    {
+        AssertReaderReadsLinesCorrectly(new DocFileReader(), "paragraphs.doc", ["Кот", "Дом", "Кот"]);
+    }
+
+    [Test]
+    public void DocxFileReader_SkipsBlankParagraphsAndPreservesDuplicates()
+    {
+        AssertReaderReadsLinesCorrectly(new DocxFileReader(), "paragraphs.docx", ["Кот", "Дом", "Кот"]);
+    }
+
+    private static IEnumerable<TestCaseData> MissingFileCases()
+    {
+        yield return new TestCaseData(new TxtFileReader(), "missing.txt");
+        yield return new TestCaseData(new DocxFileReader(), "missing.docx");
+    }
+
+    [TestCaseSource(nameof(MissingFileCases))]
+    public void ReadLines_ThrowsFileNotFoundExceptionForMissingFile(IFileReader reader, string fileName)
+    {
+        var path = Path.Combine(_fixtureDirectoryPath, fileName);
+
+        Assert.Throws<FileNotFoundException>(() => reader.ReadLines(path));
+    }
+
+    [Test]
+    public void DocFileReader_ReportsMissingFilePath()
+    {
+        var path = Path.Combine(_fixtureDirectoryPath, "missing.doc");
+        var reader = new DocFileReader();
+
+        var error = Assert.Catch(() => reader.ReadLines(path));
+
+        error!.Message.Should().Contain(path);
+    }
+
     private void AssertReaderReadsLinesCorrectly(
         IFileReader reader,
         string fileName,

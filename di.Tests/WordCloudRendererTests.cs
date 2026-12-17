@@ -1,0 +1,60 @@
+using System.Drawing;
+using AwesomeAssertions;
+using FractalPainting.Abstractions;
+using FractalPainting.Infrastructure;
+
+namespace di.Tests;
+
+public class WordCloudRendererTests
+{
+    private readonly WordCloudDrawingConfig config = new(
+        12, 36, new Size(200, 100), Color.Navy, Color.LightYellow, "Arial", 4);
+
+    [Test]
+    public void CreateTagCloudBitmap_UsesConfiguredImageSizeAndCenter()
+    {
+        var center = Point.Empty;
+        var renderer = new WordCloudRenderer(point =>
+        {
+            center = point;
+            return new FixedLayouter();
+        });
+
+        using var bitmap = renderer.CreateTagCloudBitmap([("кот", 24)], config);
+
+        bitmap.Size.Should().Be(config.ImageSize);
+        center.Should().Be(new Point(100, 50));
+    }
+
+    [Test]
+    public void CreateTagCloudBitmap_EmptyCloudContainsOnlyBackgroundColor()
+    {
+        var renderer = new WordCloudRenderer(_ => new FixedLayouter());
+
+        using var bitmap = renderer.CreateTagCloudBitmap([], config);
+
+        PixelColors(bitmap).Should().OnlyContain(color => color == config.BackgroundColor.ToArgb());
+    }
+
+    [Test]
+    public void CreateTagCloudBitmap_DrawsWordInConfiguredColor()
+    {
+        var renderer = new WordCloudRenderer(_ => new FixedLayouter());
+
+        using var bitmap = renderer.CreateTagCloudBitmap([("облако", 28)], config);
+
+        PixelColors(bitmap).Should().Contain(config.RectangleColor.ToArgb());
+    }
+
+    private static IEnumerable<int> PixelColors(Bitmap bitmap)
+    {
+        for (var y = 0; y < bitmap.Height; y++)
+        for (var x = 0; x < bitmap.Width; x++)
+            yield return bitmap.GetPixel(x, y).ToArgb();
+    }
+
+    private sealed class FixedLayouter : ICloudLayouter
+    {
+        public Rectangle PutNextRectangle(Size rectangleSize) => new(new Point(10, 10), rectangleSize);
+    }
+}
