@@ -12,9 +12,16 @@ public class FileTextProcessor(
     public string[] Process(string[] lines)
     {
         return lines
-            .Select(line => transformers.Aggregate(
-                line, (word, transformer) => transformer.Transform(word)))
+            .Select(TransformWord)
             .Where(word => filters.All(filter => filter.IsAllowed(word)))
             .ToArray();
+    }
+
+    private string TransformWord(string word)
+    {
+        foreach (var transformer in transformers)
+            word = transformer.Transform(word);
+
+        return word;
     }
 }
