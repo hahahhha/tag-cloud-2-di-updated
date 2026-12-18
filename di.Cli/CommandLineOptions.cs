@@ -10,10 +10,10 @@ public class CommandLineOptions
     [Option('o', "output", Required = true, HelpText = "Путь к выходному файлу")]
     public string OutputPath { get; set; } = null!;
 
-    [Option('w', "width", Default = 1600, Required = true, HelpText = "Ширина изображения")]
+    [Option('w', "width", Required = true, HelpText = "Ширина изображения")]
     public int Width { get; set; }
 
-    [Option('h', "height", Default = 1600, Required = true, HelpText = "Высота изображения")]
+    [Option('h', "height", Required = true, HelpText = "Высота изображения")]
     public int Height { get; set; }
 
     [Option("font", Default = "Arial", HelpText = "Шрифт")]
