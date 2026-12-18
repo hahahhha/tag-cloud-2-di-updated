@@ -51,18 +51,32 @@ public class WordCloudDataProvider(
         var maxFrequency = statistics.Max(x => x.Value);
         var minFrequency = statistics.Min(x => x.Value);
     
+        return statistics
+            .Select(x => new SizedWord(
+                x.Key,
+                CalculateWordSize(
+                    x.Value,
+                    minFrequency,
+                    maxFrequency,
+                    minWordSizePt,
+                    maxWordSizePt)))
+            .ToList();
+    }
+
+    private static int CalculateWordSize(
+        int frequency,
+        int minFrequency,
+        int maxFrequency,
+        int minWordSizePt,
+        int maxWordSizePt)
+    {
         if (maxFrequency == minFrequency)
-            return statistics.Select(x => new SizedWord(x.Key, maxWordSizePt)).ToList();
-    
-        return statistics.Select(x =>
-        {
-            var ratio = (double)(x.Value - minFrequency) /
-                        (maxFrequency - minFrequency);
-    
-            var size = minWordSizePt +
-                       (int)Math.Round(ratio * (maxWordSizePt - minWordSizePt));
-    
-            return new SizedWord(x.Key, size);
-        }).ToList();
+            return maxWordSizePt;
+        
+        var ratio = (double)(frequency - minFrequency) /
+                    (maxFrequency - minFrequency);
+
+        return minWordSizePt +
+               (int)Math.Round(ratio * (maxWordSizePt - minWordSizePt));
     }
 }
