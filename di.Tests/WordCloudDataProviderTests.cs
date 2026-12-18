@@ -1,5 +1,6 @@
 using AwesomeAssertions;
 using FractalPainting.Abstractions;
+using FractalPainting.Domain;
 using FractalPainting.Infrastructure;
 
 namespace di.Tests;
@@ -13,7 +14,7 @@ public class WordCloudDataProviderTests
 
         var result = provider.ProcessFileToWordsWithSize("words.txt", 12, 72);
 
-        result.Should().Equal(("кот", 72), ("дом", 32), ("лес", 12));
+        result.Should().Equal(new SizedWord("кот", 72), new("дом", 32), new("лес", 12));
     }
 
     [Test]
@@ -23,7 +24,7 @@ public class WordCloudDataProviderTests
 
         var result = provider.ProcessFileToWordsWithSize("words.txt", 12, 72);
 
-        result.Should().Equal(("дом", 72), ("кот", 72));
+        result.Should().Equal(new SizedWord("дом", 72), new("кот", 72));
     }
 
     [Test]

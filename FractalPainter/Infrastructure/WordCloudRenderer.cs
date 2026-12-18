@@ -1,5 +1,6 @@
 ﻿using System.Drawing;
 using FractalPainting.Abstractions;
+using FractalPainting.Domain;
 
 namespace FractalPainting.Infrastructure;
 
@@ -9,7 +10,7 @@ namespace FractalPainting.Infrastructure;
 public class WordCloudRenderer(Func<Point, ICloudLayouter> layouterFactory)
 {
     public Bitmap CreateTagCloudBitmap(
-        List<(string word, int sizePt)> wordsWithSizes,
+        List<SizedWord> wordsWithSizes,
         WordCloudDrawingConfig config)
     {
         var center = new Point(

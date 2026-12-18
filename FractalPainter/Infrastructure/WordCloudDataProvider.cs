@@ -1,4 +1,5 @@
 ﻿using FractalPainting.Abstractions;
+using FractalPainting.Domain;
 
 namespace FractalPainting.Infrastructure;
 
@@ -10,7 +11,7 @@ public class WordCloudDataProvider(
     FileTextProcessor fileTextProcessor,
     IWordStatisticsProvider wordStatisticsProvider)
 {
-    public List<(string word, int sizePt)> ProcessFileToWordsWithSize(
+    public List<SizedWord> ProcessFileToWordsWithSize(
         string inputWordsPath, int minWordSizePt, int maxWordSizePt)
     {
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(
@@ -28,7 +29,7 @@ public class WordCloudDataProvider(
         return GetWordsWithSize(topWords, minWordSizePt, maxWordSizePt);
     }
     
-    private List<(string word, int sizePt)> GetWordsWithSize(
+    private List<SizedWord> GetWordsWithSize(
         IEnumerable<KeyValuePair<string, int>> wordStatistics,
         int minWordSizePt,
         int maxWordSizePt)
@@ -51,7 +52,7 @@ public class WordCloudDataProvider(
         var minFrequency = statistics.Min(x => x.Value);
     
         if (maxFrequency == minFrequency)
-            return statistics.Select(x => (x.Key, maxWordSizePt)).ToList();
+            return statistics.Select(x => new SizedWord(x.Key, maxWordSizePt)).ToList();
     
         return statistics.Select(x =>
         {
@@ -61,7 +62,7 @@ public class WordCloudDataProvider(
             var size = minWordSizePt +
                        (int)Math.Round(ratio * (maxWordSizePt - minWordSizePt));
     
-            return (x.Key, size);
+            return new SizedWord(x.Key, size);
         }).ToList();
     }
 }

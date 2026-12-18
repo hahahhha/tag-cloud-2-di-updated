@@ -1,6 +1,7 @@
 using System.Drawing;
 using AwesomeAssertions;
 using FractalPainting.Abstractions;
+using FractalPainting.Domain;
 using FractalPainting.Infrastructure;
 
 namespace di.Tests;
@@ -20,7 +21,7 @@ public class WordCloudRendererTests
             return new FixedLayouter();
         });
 
-        using var bitmap = renderer.CreateTagCloudBitmap([("кот", 24)], config);
+        using var bitmap = renderer.CreateTagCloudBitmap([new SizedWord("кот", 24)], config);
 
         bitmap.Size.Should().Be(config.ImageSize);
         center.Should().Be(new Point(100, 50));
@@ -41,7 +42,7 @@ public class WordCloudRendererTests
     {
         var renderer = new WordCloudRenderer(_ => new FixedLayouter());
 
-        using var bitmap = renderer.CreateTagCloudBitmap([("облако", 28)], config);
+        using var bitmap = renderer.CreateTagCloudBitmap([new SizedWord("облако", 28)], config);
 
         PixelColors(bitmap).Should().Contain(config.RectangleColor.ToArgb());
     }
