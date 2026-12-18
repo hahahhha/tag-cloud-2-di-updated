@@ -2,6 +2,7 @@
 using Autofac;
 using CommandLine;
 using CommandLine.Text;
+using FractalPainting;
 using FractalPainting.Infrastructure;
 
 namespace di.Cli;

@@ -7,7 +7,7 @@ namespace FractalPainting.Infrastructure;
 /// <summary>
 /// Создает Bitmap облака слов
 /// </summary>
-public class WordCloudRenderer(Func<Point, ICloudLayouter> layouterFactory)
+public class WordCloudRenderer(ICloudLayouterFactory layouterFactory)
 {
     public Bitmap CreateTagCloudBitmap(
         List<SizedWord> wordsWithSizes,
@@ -16,7 +16,7 @@ public class WordCloudRenderer(Func<Point, ICloudLayouter> layouterFactory)
         var center = new Point(
             config.ImageSize.Width / 2,
             config.ImageSize.Height / 2);
-        var layouter = layouterFactory(center);
+        var layouter = layouterFactory.Create(CloudLayouterType.Circular, center);
         var bitmap = new Bitmap(
             config.ImageSize.Width,
             config.ImageSize.Height);

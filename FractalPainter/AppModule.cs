@@ -6,7 +6,7 @@ using FractalPainting.Infrastructure;
 using FractalPainting.Infrastructure.FileReaders;
 using FractalPainting.Infrastructure.WordTransformers;
 
-namespace di.Cli;
+namespace FractalPainting;
 
 public class AppModule : Module
 {
@@ -24,6 +24,9 @@ public class AppModule : Module
             .As<ICloudLayouter>()
             .InstancePerDependency();
 
+        builder.RegisterType<CloudLayouterFactory>()
+            .As<ICloudLayouterFactory>();
+        
         builder.RegisterType<CircularCloudLayouter>()
             .As<ICloudLayouter>();
 

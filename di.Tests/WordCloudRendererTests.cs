@@ -2,35 +2,43 @@ using System.Drawing;
 using AwesomeAssertions;
 using FractalPainting.Abstractions;
 using FractalPainting.Domain;
+using FractalPainting.Domain.Layout;
 using FractalPainting.Infrastructure;
 
 namespace di.Tests;
 
 public class WordCloudRendererTests
 {
+    private sealed class FixedLayouterFactory : ICloudLayouterFactory
+    {
+        public Point Center { get; private set; }
+
+        public ICloudLayouter Create(CloudLayouterType type, Point center)
+        {
+            Center = center;
+            return new FixedLayouter();
+        }
+    }
+    
     private readonly WordCloudDrawingConfig config = new(
         12, 36, new Size(200, 100), Color.Navy, Color.LightYellow, "Arial", 4);
 
     [Test]
     public void CreateTagCloudBitmap_UsesConfiguredImageSizeAndCenter()
     {
-        var center = Point.Empty;
-        var renderer = new WordCloudRenderer(point =>
-        {
-            center = point;
-            return new FixedLayouter();
-        });
-
+        var factory = new FixedLayouterFactory();
+        var renderer = new WordCloudRenderer(factory);
+        
         using var bitmap = renderer.CreateTagCloudBitmap([new SizedWord("кот", 24)], config);
 
         bitmap.Size.Should().Be(config.ImageSize);
-        center.Should().Be(new Point(100, 50));
+        factory.Center.Should().Be(new Point(100, 50));
     }
 
     [Test]
     public void CreateTagCloudBitmap_EmptyCloudContainsOnlyBackgroundColor()
     {
-        var renderer = new WordCloudRenderer(_ => new FixedLayouter());
+        var renderer = new WordCloudRenderer(new FixedLayouterFactory());
 
         using var bitmap = renderer.CreateTagCloudBitmap([], config);
 
@@ -40,7 +48,7 @@ public class WordCloudRendererTests
     [Test]
     public void CreateTagCloudBitmap_DrawsWordInConfiguredColor()
     {
-        var renderer = new WordCloudRenderer(_ => new FixedLayouter());
+        var renderer = new WordCloudRenderer(new FixedLayouterFactory());
 
         using var bitmap = renderer.CreateTagCloudBitmap([new SizedWord("облако", 28)], config);
 
@@ -59,3 +67,5 @@ public class WordCloudRendererTests
         public Rectangle PutNextRectangle(Size rectangleSize) => new(new Point(10, 10), rectangleSize);
     }
 }
+
+
