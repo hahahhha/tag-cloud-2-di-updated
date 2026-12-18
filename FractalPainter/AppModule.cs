@@ -4,6 +4,7 @@ using FractalPainting.Abstractions;
 using FractalPainting.Domain.Layout;
 using FractalPainting.Infrastructure;
 using FractalPainting.Infrastructure.FileReaders;
+using FractalPainting.Infrastructure.WordFilters;
 using FractalPainting.Infrastructure.WordTransformers;
 
 namespace FractalPainting;
@@ -38,7 +39,10 @@ public class AppModule : Module
         builder.RegisterType<DocxFileReader>()
             .SingleInstance();
 
-        builder.RegisterType<FixedBoringWordProvider>()
+        builder.Register(_ => new FixedBoringWordProvider([PartOfSpeech.Verb]))
+            .As<IWordFilter>()
+            .SingleInstance();
+        builder.Register(_ => new UpdatableBoringWordProvider(["я", "мы", "ты", "в", "на"]))
             .As<IWordFilter>()
             .SingleInstance();
 
